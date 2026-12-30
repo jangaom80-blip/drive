@@ -1302,11 +1302,15 @@
     let currentDriverMode = 'standard';
     const BANK_STORAGE_KEY = 'statlab_drive_bank_v2';
 
+    function formatPresetVal(val) {
+      return Number(val).toFixed(1);
+    }
+
     function renderCarPresets(type, activeIdx) {
       const cfg = FUEL_TYPES[type];
       const group = document.getElementById('carPresetGroup');
       group.innerHTML = cfg.presets.map(function (p, i) {
-        return '<button type="button" class="preset-btn' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '" onclick="selectCarPreset(' + i + ')">' + p.label + ' ' + p.val + '</button>';
+        return '<button type="button" class="preset-btn' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '" onclick="selectCarPreset(' + i + ')">' + p.label + ' ' + formatPresetVal(p.val) + '</button>';
       }).join('');
     }
 
@@ -1314,7 +1318,7 @@
       const cfg = FUEL_TYPES[currentFuelType];
       const preset = cfg.presets[idx];
       if (!preset) return;
-      document.getElementById('fuelEff').value = preset.val;
+      document.getElementById('fuelEff').value = formatPresetVal(preset.val);
       document.querySelectorAll('#carPresetGroup .preset-btn').forEach(function (b) {
         b.classList.toggle('active', Number(b.dataset.idx) === idx);
       });
@@ -1340,7 +1344,7 @@
       effInput.placeholder = cfg.effWord + ' 직접 입력 (' + cfg.unit + ')';
 
       renderCarPresets(type, 0);
-      effInput.value = cfg.presets[0].val;
+      effInput.value = formatPresetVal(cfg.presets[0].val);
 
       document.getElementById('fuelGuide').textContent = cfg.guide;
 
