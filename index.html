@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>산악회 장거리 카풀 & 차량비 정산기</title>
-  <meta name="description" content="운전자 집 기준 왕복 거리, 차종별 연비, 중간 경유지 픽업 비례 정산까지 3초 만에 계산하는 전국 산악회 표준 카풀 차량비 정산기">
-  <meta name="keywords" content="산악회 카풀 정산기, 카풀비 계산기, 등산 차량비 정산, 유류비 계산기, 경유지 카풀 정산">
+  <meta name="description" content="운전자 집 기준 왕복 거리, 유종별 연비·전비, 중간 경유지 픽업 비례 정산까지 3초 만에 계산하는 전국 산악회 표준 카풀 차량비 정산기">
+  <meta name="keywords" content="산악회 카풀 정산기, 카풀비 계산기, 등산 차량비 정산, 유류비 계산기, 전기차 충전비, 경유지 카풀 정산">
+  <meta name="theme-color" content="#070b14">
 
   <!-- 메타태그 (카카오톡/SNS 공유 카드) -->
   <meta property="og:title" content="전국 산악회 장거리 카풀 & 차량비 정산기">
@@ -17,34 +18,77 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --card-bg: #151b28;
-      --card-border: #242e42;
-      --text-white: #f8fafc;
-      --text-sub: #94a3b8;
+      --bg-deep: #070b14;
+      --bg-panel: #0b1220;
+      --glass-bg: rgba(17, 27, 46, 0.58);
+      --glass-border: rgba(148, 197, 255, 0.14);
+      --text-white: #f1f5f9;
+      --text-sub: #8ea0bd;
       --primary-green: #10b981;
+      --primary-green-bright: #34d399;
       --primary-blue: #3b82f6;
+      --sky: #60a5fa;
       --rocket-blue: #0073e9;
-      --accent-gold: #f59e0b;
+      --accent-gold: #fbbf24;
+      --danger: #f87171;
+      --radius-card: 22px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg-dark); color: var(--text-white); padding: 24px 14px 50px; -webkit-font-smoothing: antialiased; }
-    .container { max-width: 480px; margin: 0 auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { background: var(--bg-deep); }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: var(--text-white);
+      padding: 26px 14px 58px;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* 미세 에메랄드/블루 글로우 배경 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 480px at 12% -6%, rgba(16, 185, 129, 0.20), transparent 62%),
+        radial-gradient(820px 460px at 102% 8%, rgba(59, 130, 246, 0.18), transparent 60%),
+        radial-gradient(700px 520px at 50% 112%, rgba(16, 185, 129, 0.10), transparent 65%),
+        linear-gradient(180deg, #070b14 0%, #060a12 100%);
+    }
+    .container { max-width: 480px; margin: 0 auto; position: relative; }
 
-    header { text-align: center; margin-bottom: 14px; }
-    .badge-top { display: inline-block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
-    h1 { font-size: 21px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 5px; }
-    .sub-title { font-size: 12.5px; color: var(--text-sub); }
+    header { text-align: center; margin-bottom: 16px; }
+    .badge-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7; font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px;
+      padding: 5px 13px; border-radius: 999px; margin-bottom: 10px;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.15);
+    }
+    h1 {
+      font-size: 23px; font-weight: 900; letter-spacing: -0.6px; margin-bottom: 6px;
+      color: #f8fafc; text-shadow: 0 0 26px rgba(16, 185, 129, 0.28);
+    }
+    .sub-title { font-size: 12.5px; color: var(--text-sub); line-height: 1.45; }
 
-    /* 쿠팡 파트너스 필수 대가성 문구 (최상단 고시인성 규격) */
+    /* =========================================
+       쿠팡 파트너스 필수 대가성 문구 (최상단 고시인성 규격)
+       ========================================= */
     .coupang-disclosure-top {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1.5px solid #fbbf24;
-      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.07));
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      border-radius: 16px;
       padding: 11px 12px;
       margin-bottom: 16px;
       text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.10);
     }
     .coupang-disclosure-top p {
       font-size: 14px;
@@ -54,128 +98,272 @@
       margin: 0;
     }
 
-    .input-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
+    /* =========================================
+       글래스모피즘 카드 공통
+       ========================================= */
+    .input-card, .result-card, .cross-suite-box {
+      background: linear-gradient(160deg, rgba(20, 31, 52, 0.72), rgba(11, 18, 32, 0.66));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
+    .input-card { padding: 18px 16px; margin-bottom: 16px; }
+
+    .card-section { padding-top: 16px; margin-top: 16px; border-top: 1px solid rgba(148, 197, 255, 0.10); }
+    .card-section:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+    .section-title {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 800; color: #6ee7b7;
+      margin-bottom: 12px; letter-spacing: -0.1px;
+    }
+    .section-title .num {
+      display: inline-flex; width: 19px; height: 19px; align-items: center; justify-content: center;
+      border-radius: 6px; background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 10.5px; font-weight: 900; color: #6ee7b7; font-variant-numeric: tabular-nums;
+    }
+
     .form-group { margin-bottom: 14px; }
-    .form-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .form-label span { font-size: 11px; color: var(--primary-green); font-weight: normal; }
-    .form-guide-text { font-size: 11.5px; color: #94a3b8; margin-top: 5px; line-height: 1.4; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 7px;
+      line-height: 1.3;
+    }
+    .form-label .lbl { font-size: 13px; font-weight: 700; color: #cbd5e1; }
+    .form-label .hint { font-size: 11px; color: var(--primary-green-bright); font-weight: 600; white-space: nowrap; }
+    .form-guide-text { font-size: 11.5px; color: var(--text-sub); margin-top: 6px; line-height: 1.5; }
+    .form-guide-text strong { color: #cbd5e1; }
+
     .form-input {
       width: 100%;
-      background: #0f1522;
-      border: 1px solid #334155;
-      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.66);
+      border: 1px solid rgba(148, 197, 255, 0.16);
+      border-radius: 12px;
       padding: 12px 14px;
-      color: #fff;
-      font-size: 15px;
+      color: #f8fafc;
+      font-size: 16px;
       font-weight: 700;
       outline: none;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      -webkit-appearance: none;
+      appearance: none;
     }
-    .form-input:focus { border-color: var(--primary-green); }
+    .form-input::placeholder { color: #5b6b86; font-weight: 500; font-size: 14px; }
+    .form-input:focus {
+      border-color: rgba(52, 211, 153, 0.7);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+      background: rgba(7, 11, 20, 0.84);
+    }
+    .form-input:disabled { opacity: 0.42; cursor: not-allowed; }
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* 세그먼트 컨트롤 */
+    .segment {
+      display: grid; gap: 4px;
+      background: rgba(7, 11, 20, 0.66);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 14px;
+      padding: 4px;
+    }
+    .segment-4 { grid-template-columns: repeat(4, 1fr); }
+    .segment-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-sub);
+      font-size: 12.5px; font-weight: 700; padding: 10px 4px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap; line-height: 1.2;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .seg-btn:active { transform: scale(0.97); }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .segment-blue .seg-btn.active {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* 빠른 거리 프리셋 칩 */
+    .dist-chips { display: flex; gap: 7px; }
+    .dist-chip {
+      flex: 1 1 0; min-width: 0;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(148, 197, 255, 0.16);
+      color: #cbd5e1; font-size: 11.5px; font-weight: 700;
+      padding: 10px 4px; border-radius: 12px; cursor: pointer;
+      white-space: nowrap; text-align: center; letter-spacing: -0.2px;
+      transition: all 0.18s ease;
+    }
+    .dist-chip:active { transform: scale(0.97); }
+    .dist-chip.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #6ee7b7; font-weight: 800;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.18);
+    }
 
     /* 차종별 연비 버튼 */
     .car-preset-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-top: 6px;
-      margin-bottom: 14px;
+      margin-top: 8px;
+      margin-bottom: 8px;
     }
     .preset-btn {
-      background: #0f1522;
-      border: 1px solid #334155;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(148, 197, 255, 0.14);
       color: var(--text-sub);
       font-size: 12px;
       font-weight: 700;
-      padding: 8px 4px;
-      border-radius: 8px;
+      padding: 9px 4px;
+      border-radius: 10px;
       cursor: pointer;
       text-align: center;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.18s ease;
     }
+    .preset-btn:active { transform: scale(0.97); }
     .preset-btn.active {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--primary-green);
-      color: #34d399;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #6ee7b7;
       font-weight: 800;
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.15);
     }
 
     /* 중간 경유지 픽업 체크 영역 */
     .waypoint-box {
-      background: #0f1522;
-      border: 1px solid #283548;
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: rgba(7, 11, 20, 0.5);
+      border: 1px solid rgba(96, 165, 250, 0.18);
+      border-radius: 16px;
+      padding: 13px 14px;
       margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .waypoint-box.on {
+      border-color: rgba(96, 165, 250, 0.55);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.12);
     }
     .waypoint-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
+      gap: 10px;
     }
-    .waypoint-title { font-size: 13px; font-weight: 800; color: #60a5fa; display: flex; align-items: center; gap: 6px; }
+    .waypoint-title { font-size: 13px; font-weight: 800; color: var(--sky); display: flex; align-items: center; gap: 6px; line-height: 1.35; }
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 44px; height: 24px; min-width: 44px;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #334155; transition: .3s; border-radius: 24px;
+      background-color: #1e293b;
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      transition: .3s; border-radius: 24px;
     }
     .slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
-      background-color: white; transition: .3s; border-radius: 50%;
+      position: absolute; content: ""; height: 18px; width: 18px; left: 2px; bottom: 2px;
+      background-color: #e2e8f0; transition: .3s; border-radius: 50%;
     }
-    input:checked + .slider { background-color: var(--primary-blue); }
-    input:checked + .slider:before { transform: translateX(20px); }
-    #waypointInputs { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #232c3f; }
+    input:checked + .slider { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: rgba(96, 165, 250, 0.6); }
+    input:checked + .slider:before { transform: translateX(20px); background-color: #fff; }
+    #waypointInputs { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(148, 197, 255, 0.16); }
+
+    /* 직접 입력 수고비 */
+    .custom-fee-wrap { margin-top: 10px; }
+    .custom-fee-wrap .form-guide-text { color: #8ea0bd; }
+
+    /* 인라인 오류 안내 */
+    .inline-error {
+      display: none;
+      margin-top: 12px;
+      background: rgba(239, 68, 68, 0.10);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+    .inline-error.show { display: block; }
 
     .btn-calc {
       width: 100%;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
       color: #fff;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 900;
-      padding: 15px;
-      border-radius: 12px;
+      padding: 16px;
+      border-radius: 14px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
-      margin-top: 6px;
+      letter-spacing: -0.2px;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      margin-top: 14px;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
     }
-    .btn-calc:active { transform: scale(0.98); }
+    .btn-calc:active { transform: scale(0.985); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28); }
+    .live-hint {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 11px; color: #64748b; margin-top: 9px; font-weight: 600;
+    }
+    .live-hint .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
     /* 결과창 */
     #resultArea { display: none; margin-bottom: 16px; }
     .result-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       animation: fadeIn 0.3s ease-out;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
+    .result-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .rtag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; line-height: 1.3;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .rtag.hike { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7; }
+    .rtag.fuel { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(96, 165, 250, 0.35); color: #93c5fd; }
+
     .per-person-banner {
-      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-      border: 1px solid #059669;
-      border-radius: 14px;
-      padding: 18px 14px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.85) 0%, rgba(2, 44, 34, 0.92) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 18px;
+      padding: 20px 14px;
       text-align: center;
       margin-bottom: 16px;
+      box-shadow: 0 0 34px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .per-person-title { font-size: 13px; color: #6ee7b7; font-weight: 700; margin-bottom: 4px; }
-    .per-person-val { font-size: 30px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+    .per-person-banner::before {
+      content: ""; position: absolute; top: -64px; left: 50%; transform: translateX(-50%);
+      width: 230px; height: 120px; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(52, 211, 153, 0.30), transparent);
+    }
+    .per-person-title { position: relative; font-size: 12.5px; color: #6ee7b7; font-weight: 700; margin-bottom: 6px; }
+    .per-person-val { position: relative; font-size: 34px; font-weight: 900; color: #fff; letter-spacing: -1px; text-shadow: 0 0 26px rgba(52, 211, 153, 0.35); }
 
     .split-person-banner {
       display: none;
@@ -184,23 +372,24 @@
       margin-bottom: 16px;
     }
     .split-box {
-      border-radius: 14px;
-      padding: 16px 12px;
+      border-radius: 16px;
+      padding: 16px 10px;
       text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .split-box.full {
-      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-      border: 1px solid #059669;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.85) 0%, rgba(2, 44, 34, 0.92) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.45);
     }
     .split-box.way {
-      background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
-      border: 1px solid #3b82f6;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.82) 0%, rgba(23, 37, 84, 0.9) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.5);
     }
-    .split-title { font-size: 11.5px; font-weight: 800; margin-bottom: 4px; }
+    .split-title { font-size: 11.5px; font-weight: 800; margin-bottom: 5px; }
     .split-box.full .split-title { color: #6ee7b7; }
     .split-box.way .split-title { color: #93c5fd; }
-    .split-val { font-size: 22px; font-weight: 900; color: #fff; }
-    .split-sub { font-size: 11px; color: var(--text-sub); margin-top: 3px; }
+    .split-val { font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+    .split-sub { font-size: 10.5px; color: #a8b6cc; margin-top: 4px; line-height: 1.4; }
 
     .detail-breakdown {
       display: grid;
@@ -209,80 +398,87 @@
       margin-bottom: 16px;
     }
     .breakdown-box {
-      background: #0f1522;
-      border: 1px solid #232c3f;
-      border-radius: 10px;
-      padding: 11px 12px;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(148, 197, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 13px;
     }
-    .breakdown-title { font-size: 11px; color: var(--text-sub); margin-bottom: 3px; }
-    .breakdown-val { font-size: 14.5px; font-weight: 800; color: #fff; }
+    .breakdown-title { font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
+    .breakdown-val { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
 
     .rule-summary-box {
-      background: #0f1522;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.16);
       border-left: 3px solid var(--primary-green);
-      padding: 12px 14px;
-      border-radius: 4px 10px 10px 4px;
-      font-size: 12px;
-      line-height: 1.6;
+      padding: 13px 14px;
+      border-radius: 6px 14px 14px 6px;
+      font-size: 12.5px;
+      line-height: 1.7;
       color: #cbd5e1;
       margin-bottom: 16px;
     }
+    .rule-summary-box strong { color: #ffffff; }
 
     .btn-kakao-copy {
       width: 100%;
-      background: #fee500;
+      background: linear-gradient(180deg, #fee500 0%, #f5d900 100%);
       color: #191919;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 900;
-      padding: 15px;
-      border-radius: 12px;
+      padding: 16px;
+      border-radius: 14px;
       border: none;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(254, 229, 0, 0.2);
+      box-shadow: 0 8px 22px rgba(254, 229, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.12s ease;
     }
-    .btn-kakao-copy:active { opacity: 0.9; transform: scale(0.99); }
+    .btn-kakao-copy:active { opacity: 0.94; transform: scale(0.99); }
 
     /* =========================================
        상시 노출 쿠팡 실시간 검색 + 특가 섹션
        ========================================= */
     .product-section {
-      background: linear-gradient(180deg, #162035 0%, #0f1626 100%);
-      border: 1.5px solid #33476b;
-      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(23, 37, 64, 0.72) 0%, rgba(11, 20, 38, 0.70) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: var(--radius-card);
       padding: 18px 14px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     .product-section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 4px;
+      gap: 8px;
     }
     .product-section-title { font-size: 14.5px; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
     .rocket-pill-top {
       background: rgba(0, 115, 233, 0.2);
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      color: var(--sky);
       font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
       white-space: nowrap;
     }
     .product-section-sub { font-size: 12px; color: #93c5fd; font-weight: 700; margin-bottom: 12px; line-height: 1.4; }
 
     /* 실시간 상품 검색 바 */
     .search-box-wrap {
-      background: #0b111e;
-      border: 1.5px solid #3b82f6;
-      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.62);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      border-radius: 16px;
       padding: 10px;
       margin-bottom: 14px;
+      box-shadow: inset 0 0 24px rgba(59, 130, 246, 0.06);
     }
     .search-input-row {
       display: flex;
@@ -292,27 +488,28 @@
     .search-input {
       flex: 1;
       min-width: 0;
-      background: #151e30;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 10px 12px;
+      background: rgba(21, 30, 48, 0.85);
+      border: 1px solid rgba(148, 197, 255, 0.16);
+      border-radius: 10px;
+      padding: 11px 12px;
       color: #fff;
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
       outline: none;
     }
-    .search-input:focus { border-color: #60a5fa; }
-    .search-input::placeholder { color: #64748b; font-weight: 500; }
+    .search-input:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16); }
+    .search-input::placeholder { color: #64748b; font-weight: 500; font-size: 13.5px; }
     .btn-search {
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
       font-size: 13px;
       font-weight: 900;
       padding: 0 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: none;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
     .btn-search:active { transform: scale(0.97); }
 
@@ -323,23 +520,23 @@
       gap: 5px;
     }
     .chip-btn {
-      background: #182236;
-      border: 1px solid #2d3c59;
+      background: rgba(24, 34, 56, 0.8);
+      border: 1px solid rgba(45, 60, 89, 0.95);
       color: #93c5fd;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
       cursor: pointer;
     }
-    .chip-btn:active { background: #2563eb; color: #fff; }
+    .chip-btn:active { background: #2563eb; color: #fff; border-color: #2563eb; }
 
     /* 실시간 검색 결과 리스트 */
     #searchResultArea {
       display: none;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed #293652;
+      border-top: 1px dashed rgba(148, 197, 255, 0.16);
     }
     .search-status-msg {
       text-align: center;
@@ -357,9 +554,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: #172033;
-      border: 1px solid #33466b;
-      border-radius: 10px;
+      background: rgba(23, 32, 51, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 12px;
       padding: 9px;
       text-decoration: none;
       transition: transform 0.15s ease;
@@ -413,7 +610,7 @@
     .api-prod-price {
       font-size: 13.5px;
       font-weight: 900;
-      color: #fbbf24;
+      color: var(--accent-gold);
     }
     .api-prod-go {
       background: #2563eb;
@@ -421,7 +618,7 @@
       font-size: 11px;
       font-weight: 800;
       padding: 7px 9px;
-      border-radius: 7px;
+      border-radius: 8px;
       white-space: nowrap;
     }
 
@@ -436,7 +633,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px 12px;
       text-decoration: none;
       transition: transform 0.15s ease;
@@ -444,9 +641,9 @@
     .quick-deal-card:active { transform: scale(0.97); }
 
     .deal-goldbox {
-      background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
-      border: 1.5px solid #f59e0b;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+      background: linear-gradient(135deg, rgba(69, 26, 3, 0.92) 0%, rgba(120, 53, 15, 0.88) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.75);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .deal-goldbox .deal-badge {
       display: inline-block;
@@ -472,9 +669,9 @@
     }
 
     .deal-rocket {
-      background: linear-gradient(135deg, #0c2444 0%, #1d4ed8 100%);
-      border: 1.5px solid #60a5fa;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+      background: linear-gradient(135deg, rgba(12, 36, 68, 0.92) 0%, rgba(29, 78, 216, 0.85) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.75);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .deal-rocket .deal-badge {
       display: inline-block;
@@ -505,9 +702,9 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      background: #1e293b;
-      border: 1px solid #3b4c6b;
-      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 14px;
       padding: 12px;
       text-decoration: none;
       transition: transform 0.15s ease, background 0.15s ease;
@@ -518,9 +715,9 @@
       width: 44px;
       height: 44px;
       min-width: 44px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 12px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -532,25 +729,20 @@
     .tag-rocket { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
     .tag-best { background: rgba(16, 185, 129, 0.2); color: #34d399; }
     .prod-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
-    .prod-sub { font-size: 11.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prod-sub { font-size: 11.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .prod-cta-btn {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #ffffff;
       font-size: 12px;
       font-weight: 900;
       padding: 9px 11px;
-      border-radius: 9px;
+      border-radius: 10px;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
     }
 
     /* 3개 사이트 순환 배너 */
-    .cross-suite-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 15px 14px;
-    }
+    .cross-suite-box { padding: 16px 14px; }
     .cross-suite-title {
       font-size: 13px;
       font-weight: 900;
@@ -567,16 +759,54 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: #0f1522;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 11px 10px;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 10px;
       text-decoration: none;
       text-align: center;
+      transition: border-color 0.18s ease;
     }
     .cross-link-btn:active { border-color: var(--accent-gold); }
-    .cross-link-btn strong { font-size: 12.5px; font-weight: 900; color: #fbbf24; margin-bottom: 3px; }
+    .cross-link-btn strong { font-size: 12.5px; font-weight: 900; color: var(--accent-gold); margin-bottom: 3px; }
     .cross-link-btn span { font-size: 11px; color: var(--text-sub); }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 16px);
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      background: rgba(9, 16, 29, 0.94);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #eafff5;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(16, 185, 129, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 9999;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.error { border-color: rgba(248, 113, 113, 0.6); color: #fee2e2; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(239, 68, 68, 0.18); }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid rgba(52, 211, 153, 0.8);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -593,89 +823,159 @@
     </div>
 
     <div class="input-card">
-      <div class="form-group">
-        <label class="form-label" for="dist">왕복 총 주행 거리 (km) <span>*운전자 집 기준</span></label>
-        <input type="number" id="dist" class="form-input" placeholder="직접 입력 (예: 420)" value="420">
-        <p class="form-guide-text">💡 <strong>거리 기준:</strong> 운전자가 집에서 출발해 탑승자 픽업 후 최종 귀가할 때까지의 왕복 총 주행거리 기준입니다.</p>
-      </div>
-
-      <!-- 중간 경유지 픽업 옵션 토글 -->
-      <div class="waypoint-box">
-        <div class="waypoint-header" onclick="toggleWaypointSwitch()">
-          <span class="waypoint-title">📍 중간 경유지(환승/IC) 픽업 인원 있음</span>
-          <label class="switch" onclick="event.stopPropagation()">
-            <input type="checkbox" id="waypointCheck" onchange="handleWaypointToggle()">
-            <span class="slider"></span>
-          </label>
+      <!-- ① 산행 정보 & 거리 -->
+      <div class="card-section">
+        <div class="section-title"><span class="num">1</span> 산행 정보 · 주행 거리</div>
+        <div class="form-group">
+          <label class="form-label" for="hikeInfo"><span class="lbl">🏔️ 산행지 / 일정</span> <span class="hint">선택 입력</span></label>
+          <input type="text" id="hikeInfo" class="form-input" placeholder="예: 12/30 덕유산" maxlength="40" autocomplete="off">
         </div>
 
-        <div id="waypointInputs">
-          <div class="grid-2">
-            <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" for="wayCount">경유지 승차 인원 (명)</label>
-              <input type="number" id="wayCount" class="form-input" placeholder="예: 1" value="1">
-            </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" for="wayDist">경유지 왕복 거리 (km)</label>
-              <input type="number" id="wayDist" class="form-input" placeholder="예: 240" value="240">
-            </div>
+        <div class="form-group">
+          <label class="form-label"><span class="lbl">⚡ 빠른 거리 프리셋</span> <span class="hint">탭 한 번으로 거리 입력</span></label>
+          <div class="dist-chips">
+            <button type="button" class="dist-chip" data-dist="120" onclick="applyDistPreset(120)">근교 120km</button>
+            <button type="button" class="dist-chip" data-dist="380" onclick="applyDistPreset(380)">지리·덕유 380km</button>
+            <button type="button" class="dist-chip" data-dist="700" onclick="applyDistPreset(700)">설악·강원 700km</button>
           </div>
-          <p class="form-guide-text" style="color: #60a5fa; margin-top: 8px;">
-            ※ 경유지 탑승자는 이동 거리 비율로 유류비를 분담하고, 해당 구간에 맞는 운전자 수고비가 적용됩니다.
-          </p>
         </div>
-      </div>
 
-      <div class="form-group">
-        <label class="form-label" for="fuelPrice">휘발유 가격 (원/L) <span>*직접 수정 가능</span></label>
-        <input type="number" id="fuelPrice" class="form-input" placeholder="주유 가격 입력 (예: 1810)" value="1810">
-      </div>
-
-      <div class="form-group" style="margin-bottom: 6px;">
-        <label class="form-label">차량 기준 연비 (km/L) <span>*직접 수정 가능</span></label>
-        <div class="car-preset-group">
-          <button type="button" class="preset-btn active" id="btnSedan" onclick="selectCarType('sedan', 12.5)">승용차 (12.5)</button>
-          <button type="button" class="preset-btn" id="btnSuv" onclick="selectCarType('suv', 10.5)">SUV·RV (10.5)</button>
-          <button type="button" class="preset-btn" id="btnHybrid" onclick="selectCarType('hybrid', 16.0)">하이브리드 (16.0)</button>
-        </div>
-        <input type="number" step="0.1" id="fuelEff" class="form-input" placeholder="연비 직접 입력" value="12.5">
-      </div>
-
-      <div class="grid-2">
         <div class="form-group">
-          <label class="form-label" for="carCount">운행 차량 수 (대)</label>
-          <input type="number" id="carCount" class="form-input" placeholder="예: 2" value="2">
+          <label class="form-label" for="dist"><span class="lbl">왕복 총 주행 거리 (km)</span> <span class="hint">*운전자 집 기준</span></label>
+          <input type="number" id="dist" class="form-input" placeholder="직접 입력 (예: 420)" value="420" inputmode="numeric">
+          <p class="form-guide-text">💡 <strong>거리 기준:</strong> 운전자가 집에서 출발해 탑승자 픽업 후 최종 귀가할 때까지의 왕복 총 주행거리 기준입니다.</p>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="peopleCount">총 탑승 인원 (명) <span>*운전자 포함</span></label>
-          <input type="number" id="peopleCount" class="form-input" placeholder="예: 8" value="8">
+
+        <!-- 중간 경유지 픽업 옵션 토글 -->
+        <div class="waypoint-box" id="waypointBox">
+          <div class="waypoint-header" onclick="toggleWaypointSwitch()">
+            <span class="waypoint-title">📍 중간 경유지(환승/IC) 픽업 인원 있음</span>
+            <label class="switch" onclick="event.stopPropagation()">
+              <input type="checkbox" id="waypointCheck" onchange="handleWaypointToggle()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="waypointInputs">
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="wayCount"><span class="lbl">경유지 승차 인원 (명)</span></label>
+                <input type="number" id="wayCount" class="form-input" placeholder="예: 1" value="1" inputmode="numeric">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="wayDist"><span class="lbl">경유지 왕복 거리 (km)</span></label>
+                <input type="number" id="wayDist" class="form-input" placeholder="예: 240" value="240" inputmode="numeric">
+              </div>
+            </div>
+            <p class="form-guide-text" style="color: #60a5fa; margin-top: 8px;">
+              ※ 경유지 탑승자는 이동 거리 비율로 유류비를 분담하고, 해당 구간에 맞는 운전자 수고비가 적용됩니다.
+            </p>
+          </div>
         </div>
       </div>
 
-      <div class="grid-2">
+      <!-- ② 유종 · 유가 · 연비 -->
+      <div class="card-section">
+        <div class="section-title"><span class="num">2</span> 유종 · 유가 · 연비/전비</div>
+
         <div class="form-group">
-          <label class="form-label" for="toll">차량 1대당 톨비 (원)</label>
-          <input type="number" id="toll" class="form-input" placeholder="예: 14000" value="14000">
+          <label class="form-label"><span class="lbl">⛽ 유종 선택</span> <span class="hint">선택 시 단가·연비 자동 전환</span></label>
+          <div class="segment segment-4" id="fuelTypeSeg">
+            <button type="button" class="seg-btn active" data-fuel="gasoline" onclick="selectFuelType('gasoline')">휘발유</button>
+            <button type="button" class="seg-btn" data-fuel="diesel" onclick="selectFuelType('diesel')">경유</button>
+            <button type="button" class="seg-btn" data-fuel="lpg" onclick="selectFuelType('lpg')">LPG</button>
+            <button type="button" class="seg-btn" data-fuel="ev" onclick="selectFuelType('ev')">전기차</button>
+          </div>
+          <p class="form-guide-text" id="fuelGuide">💡 유종에 맞춰 유가·연비 기본값이 자동으로 바뀌어요. 직접 수정도 가능합니다.</p>
         </div>
+
         <div class="form-group">
-          <label class="form-label" for="parking">차량 1대당 주차비 (원)</label>
-          <input type="number" id="parking" class="form-input" placeholder="예: 5000" value="5000">
+          <label class="form-label" for="fuelPrice"><span class="lbl" id="fuelPriceLabel">휘발유 가격 (원/L)</span> <span class="hint">*직접 수정 가능</span></label>
+          <input type="number" id="fuelPrice" class="form-input" placeholder="주유 가격 입력 (예: 1810)" value="1810" inputmode="numeric">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="fuelEff"><span class="lbl" id="fuelEffLabel">차량 기준 연비 (km/L)</span> <span class="hint">*직접 수정 가능</span></label>
+          <div class="car-preset-group" id="carPresetGroup">
+            <button type="button" class="preset-btn active" data-idx="0" onclick="selectCarPreset(0)">승용차 12.5</button>
+            <button type="button" class="preset-btn" data-idx="1" onclick="selectCarPreset(1)">SUV·RV 10.5</button>
+            <button type="button" class="preset-btn" data-idx="2" onclick="selectCarPreset(2)">하이브리드 16.0</button>
+          </div>
+          <input type="number" step="0.1" id="fuelEff" class="form-input" placeholder="연비 직접 입력" value="12.5" inputmode="decimal">
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="bank">입금 계좌 번호 (선택 입력)</label>
-        <input type="text" id="bank" class="form-input" placeholder="예: 카카오뱅크 3333-xx-xxxx (홍길동)">
+      <!-- ③ 운전자 수고·세차비 -->
+      <div class="card-section">
+        <div class="section-title"><span class="num">3</span> 운전자 수고·세차비</div>
+
+        <div class="form-group">
+          <label class="form-label"><span class="lbl">🧑‍✈️ 수고·세차비 모드</span> <span class="hint">기본: 표준 규정</span></label>
+          <div class="segment segment-3" id="driverModeSeg">
+            <button type="button" class="seg-btn active" data-mode="standard" onclick="selectDriverMode('standard')">표준 규정</button>
+            <button type="button" class="seg-btn" data-mode="zero" onclick="selectDriverMode('zero')">실비만 (0원)</button>
+            <button type="button" class="seg-btn" data-mode="custom" onclick="selectDriverMode('custom')">직접 입력</button>
+          </div>
+          <p class="form-guide-text" id="driverModeGuide">거리 구간별 표준 규정표가 자동 적용됩니다.</p>
+        </div>
+
+        <div class="form-group custom-fee-wrap" id="customFeeWrap" style="margin-bottom: 0;">
+          <label class="form-label" for="customDriverFee"><span class="lbl">수고비 직접 입력 (원)</span> <span class="hint">직접 입력 선택 시 활성화</span></label>
+          <input type="number" id="customDriverFee" class="form-input" placeholder="예: 15000" value="15000" step="1000" inputmode="numeric" disabled>
+          <p class="form-guide-text">출발지(전체 구간) 기준 금액입니다. 경유지 탑승자는 주행 거리 비율로 자동 안분됩니다.</p>
+        </div>
       </div>
+
+      <!-- ④ 차량 · 인원 · 비용 -->
+      <div class="card-section">
+        <div class="section-title"><span class="num">4</span> 차량 · 인원 · 통행료</div>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="carCount"><span class="lbl">운행 차량 수 (대)</span></label>
+            <input type="number" id="carCount" class="form-input" placeholder="예: 2" value="2" inputmode="numeric">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="peopleCount"><span class="lbl">총 탑승 인원 (명)</span> <span class="hint">*운전자 포함</span></label>
+            <input type="number" id="peopleCount" class="form-input" placeholder="예: 8" value="8" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="toll"><span class="lbl">차량 1대당 톨비 (원)</span></label>
+            <input type="number" id="toll" class="form-input" placeholder="예: 14000" value="14000" inputmode="numeric">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="parking"><span class="lbl">차량 1대당 주차비 (원)</span></label>
+            <input type="number" id="parking" class="form-input" placeholder="예: 5000" value="5000" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑤ 입금 계좌 -->
+      <div class="card-section">
+        <div class="section-title"><span class="num">5</span> 입금 계좌</div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="bank"><span class="lbl">입금 계좌 번호</span> <span class="hint">선택 입력 · 자동 저장</span></label>
+          <input type="text" id="bank" class="form-input" placeholder="예: 카카오뱅크 3333-xx-xxxx (홍길동)" maxlength="80" autocomplete="off">
+          <p class="form-guide-text">💾 입력한 계좌는 이 기기에 저장되어 다음 방문 때 자동으로 채워집니다.</p>
+        </div>
+      </div>
+
+      <div class="inline-error" id="inlineError" role="alert"></div>
 
       <button type="button" class="btn-calc" onclick="calculateCarpool()">
         🏔️ 표준 규정 기반 1인당 차량비 계산하기
       </button>
+      <p class="live-hint"><span class="dot"></span> 입력값을 바꾸면 결과가 실시간으로 다시 계산됩니다</p>
     </div>
 
     <!-- 계산 결과창 -->
     <div id="resultArea">
       <div class="result-card">
+        <div class="result-tags" id="resultTags" style="display: none;"></div>
+
         <div class="per-person-banner" id="singleBanner">
           <div class="per-person-title">동승자 1인당 최종 입금액 (기본 차량비 + 수고비)</div>
           <div class="per-person-val" id="finalPerPerson">0원</div>
@@ -844,6 +1144,8 @@
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
     const WORKER_URL = "https://coupang-api.aom100.workers.dev";
     // 쿠팡 파트너스 채널 아이디(partners.coupang.com > 마이페이지 > 채널 아이디 관리에 실제 등록된 값만 사용)
@@ -863,6 +1165,40 @@
     });
     let reportData = {};
 
+    /* =========================================
+       토스트 알림
+       ========================================= */
+    let toastTimer = null;
+    function toast(message, type) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.className = 'toast show' + (type === 'error' ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+    }
+
+    function showInlineError(message) {
+      const el = document.getElementById('inlineError');
+      el.textContent = '⚠️ ' + message;
+      el.classList.add('show');
+    }
+
+    function clearInlineError() {
+      const el = document.getElementById('inlineError');
+      el.textContent = '';
+      el.classList.remove('show');
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function quickSearch(word) {
       document.getElementById('coupangKeyword').value = word;
       searchCoupangProducts();
@@ -873,7 +1209,7 @@
       const resultArea = document.getElementById('searchResultArea');
 
       if (!keyword) {
-        alert('검색할 상품명을 입력해주세요!');
+        toast('검색할 상품명을 입력해 주세요!', 'error');
         document.getElementById('coupangKeyword').focus();
         return;
       }
@@ -916,6 +1252,127 @@
       }
     }
 
+    /* =========================================
+       유종 설정 (휘발유 / 경유 / LPG / 전기차)
+       ========================================= */
+    const FUEL_TYPES = {
+      gasoline: {
+        name: '휘발유', priceLabel: '휘발유 가격 (원/L)', price: 1810, priceUnit: 'L',
+        unit: 'km/L', effWord: '연비',
+        presets: [
+          { label: '승용차', val: 12.5 },
+          { label: 'SUV·RV', val: 10.5 },
+          { label: '하이브리드', val: 16.0 }
+        ],
+        guide: '💡 유종에 맞춰 유가·연비 기본값이 자동으로 바뀌어요. 직접 수정도 가능합니다.'
+      },
+      diesel: {
+        name: '경유', priceLabel: '경유 가격 (원/L)', price: 1620, priceUnit: 'L',
+        unit: 'km/L', effWord: '연비',
+        presets: [
+          { label: '승용차', val: 15.0 },
+          { label: 'SUV·RV', val: 12.5 },
+          { label: '대형·밴', val: 10.5 }
+        ],
+        guide: '💡 경유 기본 단가는 1,620원/L입니다. 주유소 가격에 맞게 직접 수정하세요.'
+      },
+      lpg: {
+        name: 'LPG', priceLabel: 'LPG 가격 (원/L)', price: 1050, priceUnit: 'L',
+        unit: 'km/L', effWord: '연비',
+        presets: [
+          { label: '승용차', val: 9.5 },
+          { label: 'SUV·RV', val: 8.0 },
+          { label: '대형·밴', val: 7.0 }
+        ],
+        guide: '💡 LPG 기본 단가는 1,050원/L입니다. 충전소 가격에 맞게 직접 수정하세요.'
+      },
+      ev: {
+        name: '전기차', priceLabel: '전기 충전 단가 (원/kWh)', price: 350, priceUnit: 'kWh',
+        unit: 'km/kWh', effWord: '전비',
+        presets: [
+          { label: '도심·고속', val: 5.5 },
+          { label: 'SUV', val: 4.8 },
+          { label: '겨울·한랭', val: 4.0 }
+        ],
+        guide: '🔌 전기차: 충전 단가(원/kWh) × 주행거리 ÷ 전비(km/kWh)로 충전비를 계산합니다.'
+      }
+    };
+
+    let currentFuelType = 'gasoline';
+    let currentDriverMode = 'standard';
+    const BANK_STORAGE_KEY = 'statlab_drive_bank_v2';
+
+    function renderCarPresets(type, activeIdx) {
+      const cfg = FUEL_TYPES[type];
+      const group = document.getElementById('carPresetGroup');
+      group.innerHTML = cfg.presets.map(function (p, i) {
+        return '<button type="button" class="preset-btn' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '" onclick="selectCarPreset(' + i + ')">' + p.label + ' ' + p.val + '</button>';
+      }).join('');
+    }
+
+    function selectCarPreset(idx) {
+      const cfg = FUEL_TYPES[currentFuelType];
+      const preset = cfg.presets[idx];
+      if (!preset) return;
+      document.getElementById('fuelEff').value = preset.val;
+      document.querySelectorAll('#carPresetGroup .preset-btn').forEach(function (b) {
+        b.classList.toggle('active', Number(b.dataset.idx) === idx);
+      });
+      requestLiveCalc();
+    }
+
+    function selectFuelType(type) {
+      const cfg = FUEL_TYPES[type];
+      if (!cfg) return;
+      currentFuelType = type;
+
+      document.querySelectorAll('#fuelTypeSeg .seg-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.fuel === type);
+      });
+
+      document.getElementById('fuelPriceLabel').textContent = cfg.priceLabel;
+      const priceInput = document.getElementById('fuelPrice');
+      priceInput.value = cfg.price;
+      priceInput.placeholder = cfg.price + ' (기본값)';
+
+      document.getElementById('fuelEffLabel').textContent = '차량 기준 ' + cfg.effWord + ' (' + cfg.unit + ')';
+      const effInput = document.getElementById('fuelEff');
+      effInput.placeholder = cfg.effWord + ' 직접 입력 (' + cfg.unit + ')';
+
+      renderCarPresets(type, 0);
+      effInput.value = cfg.presets[0].val;
+
+      document.getElementById('fuelGuide').textContent = cfg.guide;
+
+      requestLiveCalc();
+    }
+
+    /* =========================================
+       운전자 수고·세차비 모드
+       ========================================= */
+    function selectDriverMode(mode) {
+      if (!['standard', 'zero', 'custom'].includes(mode)) return;
+      currentDriverMode = mode;
+
+      document.querySelectorAll('#driverModeSeg .seg-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+
+      const customInput = document.getElementById('customDriverFee');
+      customInput.disabled = mode !== 'custom';
+
+      const guide = document.getElementById('driverModeGuide');
+      if (mode === 'standard') {
+        guide.textContent = '거리 구간별 표준 규정표가 자동 적용됩니다.';
+      } else if (mode === 'zero') {
+        guide.textContent = '운전자 수고·세차비 없이 실비(유류비·톨비·주차비)만 정산합니다.';
+      } else {
+        guide.textContent = '입력한 금액을 출발지(전체 구간) 수고비로 적용합니다. 경유지 탑승자는 거리 비율로 자동 안분됩니다.';
+      }
+
+      requestLiveCalc();
+    }
+
     function toggleWaypointSwitch() {
       const chk = document.getElementById('waypointCheck');
       chk.checked = !chk.checked;
@@ -925,14 +1382,21 @@
     function handleWaypointToggle() {
       const isChecked = document.getElementById('waypointCheck').checked;
       document.getElementById('waypointInputs').style.display = isChecked ? 'block' : 'none';
+      document.getElementById('waypointBox').classList.toggle('on', isChecked);
+      requestLiveCalc();
     }
 
-    function selectCarType(type, eff) {
-      document.getElementById('fuelEff').value = eff;
-      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
-      if (type === 'sedan') document.getElementById('btnSedan').classList.add('active');
-      if (type === 'suv') document.getElementById('btnSuv').classList.add('active');
-      if (type === 'hybrid') document.getElementById('btnHybrid').classList.add('active');
+    function applyDistPreset(km) {
+      document.getElementById('dist').value = km;
+      syncDistChips();
+      requestLiveCalc();
+    }
+
+    function syncDistChips() {
+      const val = Number(document.getElementById('dist').value);
+      document.querySelectorAll('.dist-chip').forEach(function (c) {
+        c.classList.toggle('active', Number(c.dataset.dist) === val);
+      });
     }
 
     function getDriverCompensation(d) {
@@ -953,33 +1417,92 @@
       return 17000 + (extraSteps * 1000);
     }
 
-    function calculateCarpool() {
+    /* =========================================
+       실시간 재계산 제어
+       ========================================= */
+    let hasCalculated = false;
+    let liveTimer = null;
+
+    function requestLiveCalc() {
+      if (!hasCalculated) return;
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(function () { calculateCarpool({ live: true, scroll: false }); }, 180);
+    }
+
+    /* =========================================
+       정산 계산 (기존 핵심 공식 유지)
+       ========================================= */
+    function calculateCarpool(opts) {
+      opts = opts || {};
+      const live = !!opts.live;
+
+      const cfg = FUEL_TYPES[currentFuelType] || FUEL_TYPES.gasoline;
       const dist = parseFloat(document.getElementById('dist').value) || 0;
       const carCount = parseInt(document.getElementById('carCount').value) || 1;
       const peopleCount = parseInt(document.getElementById('peopleCount').value) || 1;
       const toll = parseFloat(document.getElementById('toll').value) || 0;
       const parking = parseFloat(document.getElementById('parking').value) || 0;
-      const fuelPrice = parseFloat(document.getElementById('fuelPrice').value) || 1810;
-      const fuelEff = parseFloat(document.getElementById('fuelEff').value) || 12.5;
+      const fuelPrice = parseFloat(document.getElementById('fuelPrice').value) || cfg.price;
+      const fuelEff = parseFloat(document.getElementById('fuelEff').value) || cfg.presets[0].val;
 
       const hasWaypoint = document.getElementById('waypointCheck').checked;
       let wayCount = 0;
       let wayDist = 0;
 
+      function fail(msg) {
+        showInlineError(msg);
+        if (!live) toast(msg, 'error');
+        return false;
+      }
+
+      if (dist <= 0) return fail('주행 거리를 올바르게 입력해주세요!');
+
       if (hasWaypoint) {
         wayCount = parseInt(document.getElementById('wayCount').value) || 0;
         wayDist = parseFloat(document.getElementById('wayDist').value) || 0;
-        if (wayDist <= 0 || wayDist >= dist) {
-          return alert('경유지 거리는 0보다 크고 전체 주행 거리보다 작아야 합니다.');
+        if (wayCount > 0 && (wayDist <= 0 || wayDist >= dist)) {
+          return fail('경유지 거리는 0보다 크고 전체 주행 거리보다 작아야 합니다.');
         }
       }
 
-      if (dist <= 0) return alert('주행 거리를 올바르게 입력해주세요!');
       const totalPassengers = peopleCount - carCount;
-      if (totalPassengers <= 0) return alert('총 인원은 운전자(차량 수)보다 많아야 동승자 정산이 가능합니다.');
+      if (totalPassengers <= 0) return fail('총 인원은 운전자(차량 수)보다 많아야 동승자 정산이 가능합니다.');
 
       const fullPassengers = totalPassengers - wayCount;
-      if (fullPassengers < 0) return alert('경유지 탑승자 수가 전체 동승자 수보다 많을 수 없습니다.');
+      if (fullPassengers < 0) return fail('경유지 탑승자 수가 전체 동승자 수보다 많을 수 없습니다.');
+
+      // 운전자 수고·세차비 (모드 3종)
+      let driverFeeFull = 0;
+      let driverFeeWay = 0;
+      let customFee = 0;
+      let driverModeDesc = '';
+
+      if (currentDriverMode === 'standard') {
+        driverFeeFull = getDriverCompensation(dist);
+        driverFeeWay = getDriverCompensation(wayDist);
+        driverModeDesc = '표준 규정 적용 (' + dist + 'km 기준)';
+      } else if (currentDriverMode === 'zero') {
+        driverFeeFull = 0;
+        driverFeeWay = 0;
+        driverModeDesc = '실비만 정산 (수고·세차비 0원)';
+      } else {
+        const rawCustom = document.getElementById('customDriverFee').value;
+        if (rawCustom === '' || isNaN(parseFloat(rawCustom)) || parseFloat(rawCustom) < 0) {
+          return fail('직접 입력할 운전자 수고비 금액을 입력해 주세요.');
+        }
+        customFee = parseFloat(rawCustom);
+        driverFeeFull = customFee;
+        driverFeeWay = (hasWaypoint && wayCount > 0) ? Math.round((customFee * wayDist / dist) / 1000) * 1000 : 0;
+        driverModeDesc = '직접 입력 ' + customFee.toLocaleString() + '원' + (hasWaypoint && wayCount > 0 ? ' (경유지 ' + driverFeeWay.toLocaleString() + '원)' : '');
+      }
+
+      clearInlineError();
+
+      // 표준 규정 모드 안내 문구 업데이트
+      if (currentDriverMode === 'standard') {
+        document.getElementById('driverModeGuide').textContent =
+          '거리 구간별 표준 규정표 적용 중 · 현재 ' + dist + 'km → ' + getDriverCompensation(dist).toLocaleString() + '원';
+      }
 
       const rawFuelCost = (dist / fuelEff) * fuelPrice;
       const rawCarTotal = rawFuelCost + toll + parking;
@@ -988,10 +1511,10 @@
 
       let baseFull = 0;
       let baseWay = 0;
-      let driverFeeFull = getDriverCompensation(dist);
-      let driverFeeWay = getDriverCompensation(wayDist);
       let finalFull = 0;
       let finalWay = 0;
+
+      const fuelDesc = cfg.name + ' ' + fuelPrice.toLocaleString() + '원/' + cfg.priceUnit + ' · ' + cfg.effWord + ' ' + fuelEff + cfg.unit;
 
       if (!hasWaypoint || wayCount === 0) {
         baseFull = Math.round((totalExpenseAllCars / totalPassengers) / 1000) * 1000;
@@ -1002,11 +1525,20 @@
         document.getElementById('finalPerPerson').innerText = finalFull.toLocaleString() + '원';
         document.getElementById('passengerInfoText').innerText = `운전자 ${carCount}명 / 동승자 ${totalPassengers}명`;
 
+        let feeLine;
+        if (currentDriverMode === 'zero') {
+          feeLine = `<strong>운전자 수고·세차비:</strong> 없음 (실비만 정산) ➔ <strong>+0원</strong>`;
+        } else if (currentDriverMode === 'custom') {
+          feeLine = `<strong>운전자 수고·세차비:</strong> 직접 입력 ➔ <strong>+${driverFeeFull.toLocaleString()}원</strong>`;
+        } else {
+          feeLine = `<strong>운전자 수고·세차비:</strong> ${dist}km 표준 규정 적용 ➔ <strong>+${driverFeeFull.toLocaleString()}원</strong>`;
+        }
+
         document.getElementById('ruleExplain').innerHTML = `
           • <strong>주행 거리:</strong> 운전자 집(출발지) 기준 왕복 ${dist}km<br>
-          • <strong>차량 1대당 실경비:</strong> ${carTotalRounded.toLocaleString()}원 (유가 ${fuelPrice.toLocaleString()}원, 연비 ${fuelEff}km/L)<br>
+          • <strong>차량 1대당 실경비:</strong> ${carTotalRounded.toLocaleString()}원 (${fuelDesc})<br>
           • <strong>기본 1/N 분담:</strong> 차량 ${carCount}대 총액 ÷ 동승자 ${totalPassengers}명 = <strong>${baseFull.toLocaleString()}원</strong><br>
-          • <strong>운전자 수고·세차비:</strong> ${dist}km 표준 규정 적용 ➔ <strong>+${driverFeeFull.toLocaleString()}원</strong>
+          • ${feeLine}
         `;
       } else {
         const totalPersonKm = (fullPassengers * dist) + (wayCount * wayDist);
@@ -1031,12 +1563,23 @@
 
         document.getElementById('ruleExplain').innerHTML = `
           • <strong>거리 구성:</strong> 출발지 왕복 ${dist}km / 경유지 픽업 ${wayDist}km<br>
+          • <strong>유종·단가:</strong> ${fuelDesc}<br>
+          • <strong>운전자 수고·세차비:</strong> ${driverModeDesc}<br>
           • <strong>출발지 탑승자:</strong> 기본비 ${baseFull.toLocaleString()}원 + 수고비 ${driverFeeFull.toLocaleString()}원<br>
           • <strong>경유지 탑승자:</strong> 거리 비례 기본비 ${baseWay.toLocaleString()}원 + 구간 수고비 ${driverFeeWay.toLocaleString()}원
         `;
       }
 
       document.getElementById('perCarTotal').innerText = carTotalRounded.toLocaleString() + '원';
+
+      // 결과 상단 태그 (산행지 + 유종)
+      const hikeInfo = document.getElementById('hikeInfo').value.trim();
+      const tagsEl = document.getElementById('resultTags');
+      let tagsHtml = '';
+      if (hikeInfo) tagsHtml += `<span class="rtag hike">🏔️ ${escapeHtml(hikeInfo)}</span>`;
+      tagsHtml += `<span class="rtag fuel">⛽ ${escapeHtml(cfg.name)} · ${fuelPrice.toLocaleString()}원/${cfg.priceUnit} · ${cfg.effWord} ${fuelEff}${cfg.unit}</span>`;
+      tagsEl.innerHTML = tagsHtml;
+      tagsEl.style.display = 'flex';
 
       reportData = {
         hasWaypoint: hasWaypoint && wayCount > 0,
@@ -1048,6 +1591,16 @@
         fullPassengers: fullPassengers,
         wayCount: wayCount,
         fuelPrice: fuelPrice,
+        fuelEff: fuelEff,
+        fuelType: currentFuelType,
+        fuelName: cfg.name,
+        fuelUnit: cfg.unit,
+        effWord: cfg.effWord,
+        fuelPriceUnit: cfg.priceUnit,
+        driverMode: currentDriverMode,
+        customFee: customFee,
+        driveModeDesc: driverModeDesc,
+        hikeInfo: hikeInfo,
         carTotalRounded: carTotalRounded,
         baseFull: baseFull,
         baseWay: baseWay,
@@ -1058,36 +1611,45 @@
         bank: document.getElementById('bank').value.trim()
       };
 
+      hasCalculated = true;
       document.getElementById('resultArea').style.display = 'block';
-      document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+      if (!live) {
+        document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    function copyKakaoFormat() {
-      if (!reportData.finalFull) return;
-
-      const d = reportData;
-      let msg = `[🏔️ 산행 카풀 차량비 정산 안내]\n\n`;
+    /* =========================================
+       단톡방 공지 문구 복사
+       ========================================= */
+    function buildKakaoMessage(d) {
+      const hike = (d.hikeInfo || '').trim();
+      let msg = (hike ? `[🏔️ ${hike} 카풀 차량비 정산 안내]` : `[🏔️ 산행 카풀 차량비 정산 안내]`) + `\n\n`;
+      const fuelLine = `${d.fuelName} ${d.fuelPrice.toLocaleString()}원/${d.fuelPriceUnit} · ${d.effWord} ${d.fuelEff}${d.fuelUnit}`;
+      const feeText = function (fee) {
+        return fee > 0 ? `수고비 ${fee.toLocaleString()}원` : '수고비 없음';
+      };
+      const feeAmount = d.driverMode === 'zero' ? '없음 (실비만 정산)' : d.driverFeeFull.toLocaleString() + '원';
 
       if (!d.hasWaypoint) {
         msg += `• 왕복 주행거리: ${d.dist}km (운전자 집 기준)\n`;
         msg += `• 운행 구성: 차량 ${d.carCount}대 / 총 ${d.peopleCount}명 (동승자 ${d.totalPassengers}명)\n`;
-        msg += `• 차량 1대당 경비: ${d.carTotalRounded.toLocaleString()}원 (유가 ${d.fuelPrice.toLocaleString()}원 기준)\n`;
+        msg += `• 차량 1대당 경비: ${d.carTotalRounded.toLocaleString()}원 (${fuelLine} 기준)\n`;
         msg += `---------------------------\n`;
         msg += `1️⃣ 기본 차량비 분담금: ${d.baseFull.toLocaleString()}원\n`;
-        msg += `2️⃣ 운전자 수고·세차 지원: ${d.driverFeeFull.toLocaleString()}원\n`;
+        msg += `2️⃣ 운전자 수고·세차 지원: ${feeAmount}\n`;
         msg += `👉 동승자 1인당 입금액: ${d.finalFull.toLocaleString()}원\n`;
       } else {
         msg += `• 주행 거리: 출발지 ${d.dist}km / 경유지 ${d.wayDist}km\n`;
         msg += `• 운행 구성: 차량 ${d.carCount}대 / 탑승 총 ${d.peopleCount}명\n`;
         msg += `  (출발지 ${d.fullPassengers}명, 경유지 ${d.wayCount}명, 운전자 ${d.carCount}명)\n`;
-        msg += `• 차량 1대당 경비: ${d.carTotalRounded.toLocaleString()}원\n`;
+        msg += `• 차량 1대당 경비: ${d.carTotalRounded.toLocaleString()}원 (${fuelLine} 기준)\n`;
         msg += `---------------------------\n`;
         msg += `🚗 [출발지 탑승자 (풀코스)]\n`;
         msg += `• 1인당 입금액: ${d.finalFull.toLocaleString()}원\n`;
-        msg += `  (기본 ${d.baseFull.toLocaleString()}원 + 수고비 ${d.driverFeeFull.toLocaleString()}원)\n\n`;
+        msg += `  (기본 ${d.baseFull.toLocaleString()}원 + ${feeText(d.driverFeeFull)})\n\n`;
         msg += `📍 [중간 경유지 탑승자 (${d.wayDist}km)]\n`;
         msg += `• 1인당 입금액: ${d.finalWay.toLocaleString()}원\n`;
-        msg += `  (비례 기본 ${d.baseWay.toLocaleString()}원 + 수고비 ${d.driverFeeWay.toLocaleString()}원)\n`;
+        msg += `  (비례 기본 ${d.baseWay.toLocaleString()}원 + ${feeText(d.driverFeeWay)})\n`;
       }
 
       msg += `---------------------------\n`;
@@ -1099,15 +1661,97 @@
 
       msg += `산악회 카풀 정산기 링크 👇\n`;
       msg += window.location.href;
+      return msg;
+    }
 
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).then(() => {
-          alert('단톡방 정산 공지 문구가 복사되었습니다!\n산악회 카카오톡 방에 바로 붙여넣으세요.');
-        });
-      } else {
-        alert('복사 기능을 지원하지 않는 브라우저입니다.');
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
       }
     }
+
+    async function copyKakaoFormat() {
+      if (!reportData || reportData.finalFull === undefined) {
+        toast('먼저 차량비를 계산해 주세요.', 'error');
+        return;
+      }
+
+      const msg = buildKakaoMessage(reportData);
+      const successMsg = '📋 단톡방 공지 문구를 복사했어요! 카톡방에 붙여넣기 하세요.';
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(msg);
+          toast(successMsg);
+          return;
+        } catch (e) {
+          // 인앱 브라우저 등 clipboard 거부 시 textarea 폴백으로 진행
+        }
+      }
+
+      if (copyTextFallback(msg)) {
+        toast(successMsg);
+      } else {
+        toast('복사가 막혀 있어요. 잠시 후 다시 시도해 주세요.', 'error');
+      }
+    }
+
+    /* =========================================
+       초기화 및 이벤트 바인딩
+       ========================================= */
+    (function init() {
+      // 입금 계좌 localStorage 자동 복원
+      try {
+        const savedBank = localStorage.getItem(BANK_STORAGE_KEY);
+        if (savedBank) document.getElementById('bank').value = savedBank;
+      } catch (e) { /* 저장소 접근 불가 시 무시 */ }
+
+      // 계좌 입력 시 localStorage 저장
+      let bankSaveTimer = null;
+      document.getElementById('bank').addEventListener('input', function () {
+        const val = document.getElementById('bank').value.trim();
+        clearTimeout(bankSaveTimer);
+        bankSaveTimer = setTimeout(function () {
+          try {
+            if (val) localStorage.setItem(BANK_STORAGE_KEY, val);
+            else localStorage.removeItem(BANK_STORAGE_KEY);
+          } catch (e) { /* ignore */ }
+        }, 250);
+        requestLiveCalc();
+      });
+
+      // 연비 직접 수정 시 프리셋 active 해제
+      document.getElementById('fuelEff').addEventListener('input', function () {
+        document.querySelectorAll('#carPresetGroup .preset-btn').forEach(function (b) {
+          b.classList.remove('active');
+        });
+      });
+
+      // 거리 직접 입력 시 프리셋 칩 active 동기화
+      document.getElementById('dist').addEventListener('input', syncDistChips);
+
+      // 실시간 재계산 대상 입력 필드
+      ['dist', 'fuelPrice', 'fuelEff', 'carCount', 'peopleCount', 'toll', 'parking', 'wayCount', 'wayDist', 'customDriverFee', 'hikeInfo'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', requestLiveCalc);
+      });
+
+      // 초기 화면 진입 시 샘플 값으로 즉시 계산
+      calculateCarpool({ live: true, scroll: false });
+    })();
   </script>
 </body>
 </html>
