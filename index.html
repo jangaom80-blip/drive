@@ -404,7 +404,7 @@
       padding: 12px 13px;
     }
     .breakdown-title { font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
-    .breakdown-val { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
+    .breakdown-val { font-size: 14px; font-weight: 800; color: #f8fafc; word-break: keep-all; line-height: 1.35; }
 
     .rule-summary-box {
       background: rgba(16, 185, 129, 0.06);
@@ -416,8 +416,9 @@
       line-height: 1.7;
       color: #cbd5e1;
       margin-bottom: 16px;
+      word-break: keep-all;
     }
-    .rule-summary-box strong { color: #ffffff; }
+    .rule-summary-box strong { color: #ffffff; white-space: nowrap; }
 
     .btn-kakao-copy {
       width: 100%;
